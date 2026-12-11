@@ -38,7 +38,7 @@ public class loginAdvantegeShopping {
 
         // Abrir o navegador
         // monstra aonde esta o chrome Driver
-        System.setProperty("webdriver.chrome.driver" , "driver/chromedriver");
+        System.setProperty("webdriver.chrome.driver" , "driver/chromedriver.exe");
         WebDriver navegador = new ChromeDriver();
 
         // comando para abrir o site
