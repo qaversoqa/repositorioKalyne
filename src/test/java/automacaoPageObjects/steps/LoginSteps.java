@@ -12,20 +12,22 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class LoginSteps {
 
-    WebDriver navegador;
+    public static WebDriver navegador;   // antes: WebDriver navegador;
     LoginPage loginPage;
     HomePage homePage;
 
     @Dado("que estou na página inicial do Advantage")
     public void que_estou_na_página_inicial_do_advantage() {
-        // abre o navegador
+        // 1. abre o navegador
         System.setProperty("webdriver.chrome.driver", "driver/chromedriver");
         navegador = new ChromeDriver();
         navegador.manage().window().maximize();
 
+        // 2. cria as páginas passando o navegador (ESTAVA FALTANDO)
         loginPage = new LoginPage(navegador);
         homePage  = new HomePage(navegador);
 
+        // 3. agora sim usa a página
         loginPage.abrirSite("https://www.advantageonlineshopping.com/#/");
     }
 
